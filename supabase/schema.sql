@@ -98,6 +98,16 @@ alter table public.projects enable row level security;
 alter table public.ai_generations enable row level security;
 alter table public.audit_log enable row level security;
 
+-- Permisos explícitos: el esquema funciona aunque el proyecto se cree sin "Conceder acceso API a nuevas tablas".
+-- Las políticas RLS de abajo siguen decidiendo qué filas ve cada quien.
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant select, insert, update, delete on public.profiles, public.leads, public.projects to authenticated;
+grant select on public.audit_log to authenticated;
+grant select on public.projects to anon;
+grant execute on function public.mi_rol() to anon, authenticated;
+
 drop policy if exists "perfil propio" on public.profiles;
 create policy "perfil propio" on public.profiles for select to authenticated using (id = auth.uid() or public.mi_rol() = 'admin');
 drop policy if exists "admin gestiona perfiles" on public.profiles;
