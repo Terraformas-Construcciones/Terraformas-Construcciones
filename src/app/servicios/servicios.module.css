@@ -1,0 +1,6 @@
+.fila{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:96px}
+.fila h2{font-size:clamp(24px,2.6vw,34px)}
+.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-content:start}
+.lista li{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-weight:500}
+.lista svg{color:var(--rojo);flex:none}
+@media(max-width:800px){.fila{grid-template-columns:1fr}.lista{grid-template-columns:1fr}}
