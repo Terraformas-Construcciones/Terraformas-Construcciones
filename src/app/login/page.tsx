@@ -23,6 +23,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ estado?: st
     <>
         {estado === "sin-config" && <p className="err" role="alert">El acceso del equipo aún no funciona: falta conectar Supabase. Sigue los pasos 2 a 5 del README.</p>}
         {estado === "correo" && <p className="err" role="alert">Escribe un correo válido.</p>}
+        {estado === "espera" && <p className="err" role="alert">Pediste un enlace hace muy poco. Espera un minuto y vuelve a intentarlo.</p>}
         {estado === "vencido" && <p className="err" role="alert">El enlace ya se usó o venció. Pide uno nuevo.</p>}
         {estado === "error" && <p className="err" role="alert">No pudimos enviar el enlace. Intenta de nuevo en unos minutos.</p>}
         {estado === "enviado" ? (
