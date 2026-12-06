@@ -144,6 +144,8 @@ begin
 end $$;
 drop trigger if exists leads_auditoria on public.leads;
 create trigger leads_auditoria after update on public.leads for each row execute function public.auditar_lead();
+-- La función de auditoría solo la dispara el trigger; nadie debe poder llamarla desde la API.
+revoke execute on function public.auditar_lead() from public, anon, authenticated;
 
 -- Verificación: esta consulta debe devolver cero filas. Si devuelve alguna, esa tabla está expuesta.
 -- select tablename from pg_tables where schemaname = 'public' and not rowsecurity;

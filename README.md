@@ -116,6 +116,16 @@ En Supabase, **Authentication → URL Configuration**:
 - *Site URL*: tu dirección de Vercel.
 - *Redirect URLs*: agrega `https://TU-DIRECCION.vercel.app/auth/callback`.
 
+Después, en **Authentication → Emails → Magic Link**, cambia el cuerpo del correo por este y guarda:
+
+```html
+<h2>Ingreso a Terraformas</h2>
+<p>Pulsa el enlace para entrar al panel. Sirve una sola vez y vence en una hora.</p>
+<p><a href="{{ .SiteURL }}/auth/confirmar?token_hash={{ .TokenHash }}&type=email">Entrar al panel</a></p>
+```
+
+Ese enlace abre `/auth/confirmar`, que pide pulsar un botón antes de entrar. Funciona aunque abras el correo en otro navegador o en el celular, y evita que los filtros de correo gasten el enlace.
+
 Luego entra a `/login`, escribe tu correo y abre el enlace que llega. Deberías ver el panel.
 
 ### 6. Probar de punta a punta
